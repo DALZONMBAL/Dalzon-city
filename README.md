@@ -59,3 +59,15 @@ Le module `goma-geography.js` charge, lorsque le service cartographique est disp
 - La carte 2D du menu est alignée sur la même zone.
 - Les bâtiments 3D issus des empreintes OSM sont des volumes extrudés simplifiés, pas encore des façades photoréalistes.
 - Le service cartographique peut être indisponible ou limiter les requêtes ; le jeu conserve alors le décor de secours.
+
+
+## Étape suivante — objectifs 3D et progression
+
+- Réparation de séquences de saut de ligne accidentellement échappées dans `city-life.js`, afin de restaurer un module JavaScript valide.
+- Ajout d'un repère d'objectif 3D animé (anneau lumineux et faisceau) à la destination de la mission active.
+- Le repère disparaît à la réussite de la mission.
+- Les missions validées enregistrent maintenant les points XP et la progression dans le stockage local du navigateur.
+- La récompense XP est cumulée et annoncée à la fin d'une mission.
+- Cache PWA actualisé en version v8.
+
+**À tester en conditions réelles :** chargement du module sur l'hébergement, requête Overpass, affichage du repère 3D et persistance XP après fermeture/réouverture du jeu. Le dépôt a été mis à jour, mais aucun test visuel sur appareil n'a encore été effectué.
