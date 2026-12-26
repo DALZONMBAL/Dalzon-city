@@ -48,3 +48,14 @@ La version de développement comprend désormais :
 ### Limites connues à ce stade
 
 La carte OpenStreetMap est un panneau cartographique réel, mais elle n'est pas encore convertie en terrain 3D jouable. Le décor 3D actuel reste une zone urbaine procédurale de démonstration, et non une reproduction géographique de toute la ville. Les habitants sont des personnages 3D simplifiés, pas encore des modèles humains photoréalistes riggés. Les missions et dialogues sont une première base jouable, à enrichir et tester sur appareils Android.
+
+
+## Reconstruction géographique 3D — secteur pilote
+
+Le module `goma-geography.js` charge, lorsque le service cartographique est disponible, les tracés de routes et empreintes de bâtiments OpenStreetMap autour du centre de Goma. Il les projette dans la scène Three.js en conservant une ville de secours si le réseau ou le service cartographique ne répond pas.
+
+- Source : OpenStreetMap contributors, licence ODbL.
+- Zone : secteur pilote autour du centre de Goma ; ce n'est pas encore toute la ville.
+- La carte 2D du menu est alignée sur la même zone.
+- Les bâtiments 3D issus des empreintes OSM sont des volumes extrudés simplifiés, pas encore des façades photoréalistes.
+- Le service cartographique peut être indisponible ou limiter les requêtes ; le jeu conserve alors le décor de secours.
