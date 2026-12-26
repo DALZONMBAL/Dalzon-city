@@ -25,7 +25,7 @@ const style = `
 @media(max-width:520px){.dc-actions{grid-template-columns:1fr}.dc-shell{padding:22px 18px}.dc-title{font-size:39px}#dc-panel{padding:12px}}
 `;
 
-export function createGameUI({ onResume, onPause, getPlayer, onMissionStart }) {
+export function createGameUI({ onResume, onPause, getPlayer, onMissionStart, onMissionComplete }) {
   const styleEl=document.createElement('style');styleEl.textContent=style;document.head.appendChild(styleEl);
   const menu=document.createElement('section');menu.id='dc-menu';menu.innerHTML=`
   <div class="dc-shell"><div class="dc-kicker">DALZON ENTREPRISE PRÉSENTE</div><div class="dc-title">DALZON<br><span style="color:#7dd3fc">CITY</span></div>
