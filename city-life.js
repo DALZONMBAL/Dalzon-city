@@ -26,11 +26,11 @@ export function createCityLife(scene, THREE) {
     const shirt = material(colors[0]);
     const trousers = material(colors[1]);
     const shoes = material(colors[2]);
-    const hair = material(index % 3 === 0 ? 0x211b19 : 0x30231d);
+    const hair = material(index % 3 === 0 ? 0x211b19 : 0x30231d);\n    const eye = material(0x171717);\n    const white = material(0xf4eee2);
     const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.48, 3, 7), shirt);
     torso.position.y = 1.08; torso.castShadow = true; group.add(torso);
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), skin);
-    head.position.y = 1.78; head.castShadow = true; group.add(head);
+    head.position.y = 1.78; head.castShadow = true; group.add(head);\n    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.18, 8), skin); neck.position.y = 1.52; group.add(neck);\n    for (const side of [-1, 1]) { const ear = new THREE.Mesh(new THREE.SphereGeometry(0.055, 7, 6), skin); ear.position.set(side * 0.185, 1.78, 0); group.add(ear); const eyeball = new THREE.Mesh(new THREE.SphereGeometry(0.035, 7, 6), white); eyeball.position.set(side * 0.075, 1.81, 0.17); group.add(eyeball); const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 5), eye); pupil.position.set(side * 0.075, 1.81, 0.201); group.add(pupil); }\n    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.035, 7, 6), skin); nose.scale.set(0.8, 1.1, 1.25); nose.position.set(0, 1.75, 0.19); group.add(nose);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.195, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4), hair);
     cap.position.y = 1.83; group.add(cap);
     const legs = [];
@@ -40,7 +40,7 @@ export function createCityLife(scene, THREE) {
       const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.09, 0.28), shoes);
       shoe.position.set(side * 0.13, 0.13, -0.045); group.add(shoe);
       const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.39, 3, 6), skin);
-      arm.position.set(side * 0.34, 1.12, 0); arm.rotation.z = side * -0.12; group.add(arm);
+      arm.position.set(side * 0.34, 1.12, 0); arm.rotation.z = side * -0.12; group.add(arm);\n      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.19, 3, 6), shirt); sleeve.position.set(side * 0.32, 1.34, 0); sleeve.rotation.z = side * -0.12; group.add(sleeve);
     }
     group.position.set(x, 0, z);
     group.rotation.y = (index % 4) * Math.PI / 2;
