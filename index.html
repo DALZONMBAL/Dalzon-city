@@ -29,19 +29,24 @@
 import * as THREE from 'three';
 import { createCityLife } from './city-life.js';
 import { createGameUI } from './game-ui.js';
+import { loadGomaGeography } from './goma-geography.js';
 const root=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x91b6c8);scene.fog=new THREE.Fog(0x91b6c8,90,330);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,700);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd8efff,0x53604e,2));const sun=new THREE.DirectionalLight(0xffedcf,2.2);sun.position.set(-70,110,45);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
 const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-function box(w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+const fallbackRoads=new THREE.Group();fallbackRoads.name='PROTOTYPE_ROAD_FALLBACK';scene.add(fallbackRoads);let boxTarget=scene;
+function box(w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;boxTarget.add(o);return o}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),mat(0x627d70));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const asphalt=mat(0x252d35),mark=mat(0xe7e2c9),curb=mat(0xb9b8a9);
+boxTarget=fallbackRoads;
 for(let i=-5;i<=5;i++){const p=i*34;box(13,.12,370,asphalt,p,.07,0);box(370,.12,13,asphalt,0,.07,p);for(let n=-5;n<=5;n++){const q=n*34;box(.2,.025,3,mark,p,.14,q);box(3,.025,.2,mark,q,.14,p)}box(1,.2,370,curb,p+7,.12,0);box(1,.2,370,curb,p-7,.12,0);box(370,.2,1,curb,0,.12,p+7);box(370,.2,1,curb,0,.12,p-7)}
+boxTarget=scene;
+const placeholderCity=new THREE.Group();placeholderCity.name='PROCEDURAL_BUILDING_FALLBACK';scene.add(placeholderCity);
 const houseColors=[0xd7a06e,0xe4c69a,0xc97d5c,0xb9c6b5,0xd8d2bd,0x9bb6b5,0xe0b66f,0xc5a0a0].map(c=>mat(c));
 const roofColors=[0x57483e,0x7c5544,0x4d5960,0x8a765d].map(c=>mat(c));
 const glass=mat(0x8fc9d8,.22,.12),doorMat=mat(0x50372a),signMat=mat(0x153c50);
-function addTree(x,z,scale=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*scale,.25*scale,2.3*scale,7),mat(0x60452e));trunk.position.set(x,1.15*scale,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.35*scale,9,7),mat([0x47784d,0x5f8951,0x78975a][Math.floor(Math.random()*3)]));crown.position.set(x,2.65*scale,z);crown.castShadow=true;scene.add(crown)}
+function addTree(x,z,scale=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*scale,.25*scale,2.3*scale,7),mat(0x60452e));trunk.position.set(x,1.15*scale,z);placeholderCity.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.35*scale,9,7),mat([0x47784d,0x5f8951,0x78975a][Math.floor(Math.random()*3)]));crown.position.set(x,2.65*scale,z);crown.castShadow=true;placeholderCity.add(crown)}
 function addHouse(cx,cz,w,d,h,kind,index){
  const g=new THREE.Group(),wall=houseColors[index%houseColors.length],roof=roofColors[(index*3)%roofColors.length];
  const base=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wall);base.position.y=h/2;base.castShadow=true;base.receiveShadow=true;g.add(base);
@@ -53,7 +58,7 @@ function addHouse(cx,cz,w,d,h,kind,index){
  }
  const door=new THREE.Mesh(new THREE.BoxGeometry(1.05,2.15,.12),doorMat);door.position.set(0,1.08,d/2+.08);g.add(door);
  if(kind==='shop'){const awning=new THREE.Mesh(new THREE.BoxGeometry(w*.82,.25,1.35),mat(index%2?0xe6a34e:0x3b8f9a));awning.position.set(0,2.65,d/2+.55);g.add(awning);const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.65,.12),signMat);sign.position.set(0,h*.72,d/2+.11);g.add(sign)}
- g.position.set(cx,0,cz);scene.add(g);
+ g.position.set(cx,0,cz);placeholderCity.add(g);
 }
 let buildingIndex=0;
 for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){
@@ -69,6 +74,7 @@ function makeCar(color,x,z,rot=0){const g=new THREE.Group(),body=new THREE.Mesh(
 const cars=[makeCar(0xb73536,5,3),makeCar(0x2476a5,-30,18,Math.PI/2),makeCar(0xc6a64a,34,-28)];
 const player=new THREE.Group(),skin=mat(0xb77d5c),shirt=mat(0x172b3c),pants=mat(0x252b38),shoe=mat(0x101419);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.72,4,8),shirt);torso.position.y=1.25;player.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),skin);head.position.y=2.05;player.add(head);for(const s of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.62,4,8),pants);leg.position.set(s*.19,.48,0);player.add(leg);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.6,4,8),skin);arm.position.set(s*.48,1.3,0);player.add(arm);const foot=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.42),shoe);foot.position.set(s*.19,.12,.08);player.add(foot)}scene.add(player);
 const cityLife = createCityLife(scene, THREE);
+loadGomaGeography(scene,THREE,placeholderCity).then(result=>{if(result.ok){fallbackRoads.visible=false;toast('Routes et bâtiments OpenStreetMap chargés • '+result.roads+' routes, '+result.buildings+' bâtiments')}else{toast('Carte 3D hors ligne : ville de secours conservée')}});
 let gamePaused=true;
 const gameUI=createGameUI({onResume:()=>{gamePaused=false},onPause:()=>{gamePaused=true},getPlayer:()=>{const p=driving&&activeCar?activeCar.position:player.position;return {x:p.x,z:p.z}},onMissionStart:()=>{}});
 let driving=false,activeCar=null,speed=0,heading=0;const keys={};function toast(t){const e=document.querySelector('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,1800)}
