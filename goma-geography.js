@@ -95,6 +95,7 @@ export async function loadGomaGeography(scene, THREE, placeholderGroup) {
     }
     if (!roadCount) throw new Error('Aucune route trouvée dans la zone cartographique');
     scene.add(layer);
+    const credit = document.createElement('a'); credit.href = 'https://www.openstreetmap.org/copyright'; credit.target = '_blank'; credit.rel = 'noreferrer'; credit.textContent = '© OpenStreetMap contributors · ODbL'; credit.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:7;padding:5px 8px;border-radius:8px;background:#071827cc;color:#d8efff;font:10px system-ui;text-decoration:none;pointer-events:auto'; document.body.appendChild(credit);
     if (placeholderGroup) placeholderGroup.visible = false;
     return { ok: true, roads: roadCount, buildings: buildingCount, source: 'OpenStreetMap', layer };
   } catch (error) {
