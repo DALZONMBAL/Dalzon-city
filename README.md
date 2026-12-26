@@ -2,7 +2,7 @@
 
 **Prototype 3D jouable — Android et Web**
 
-DALZON CITY est un jeu original en monde ouvert, avec caméra à la troisième personne, déplacements tactiles, ville générée en 3D et véhicules conduisibles.
+DALZON CITY est un jeu original en monde ouvert, avec caméra à la troisième personne, déplacements tactiles, ville générée en 3D, habitants animés, données de quartiers et missions en préparation, et véhicules conduisibles.
 
 ## Jouer
 
@@ -24,3 +24,12 @@ Sur ordinateur : touches **W/A/S/D** ou flèches ; **E** pour entrer ou sortir d
 - Rendu 3D avec Three.js chargé depuis jsDelivr ; une connexion Internet est donc nécessaire pour télécharger la bibliothèque au premier chargement.
 - Le service worker met en cache les fichiers de l'application, mais la bibliothèque 3D externe peut nécessiter Internet.
 - Il s'agit d'une première base de développement, pas d'un jeu AAA comparable à GTA VI. Les missions, sauvegardes, personnages avancés, sons et optimisation graphique restent à développer.
+
+
+## Évolution Goma Open World
+
+- Des habitants 3D colorés avec des tenues variées et des mouvements simples sont intégrés à la scène.
+- Les premières données de quartiers, personnages, chapitres narratifs, missions et lieux patrimoniaux sont dans `data/goma-world.js`.
+- La vision complète et les étapes de production sont documentées dans `docs/GAME-DESIGN-GOMA-OPEN-WORLD.md` et `docs/PLAN-RECONSTRUCTION-GOMA.md`.
+
+**Important :** la reconstruction géographique fidèle de toute la ville, les modèles détaillés de maisons, les dialogues, l'historique documenté et les missions jouables restent des étapes de développement. Les données de quartiers actuelles sont des repères de planification, pas une carte topographique validée.
