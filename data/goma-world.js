@@ -38,14 +38,14 @@ export const story = {
 };
 
 export const missions = [
-  { id: "m01", chapter: "ch1", title: "Premier tour de Goma", type: "exploration", description: "Rejoindre trois points de repère et apprendre à lire la ville.", reward: 100 },
-  { id: "m02", chapter: "ch1", title: "Rencontre au quartier", type: "rencontre", description: "Parler à Mado, Patrick et Nadine pour découvrir leurs activités.", reward: 150 },
-  { id: "m03", chapter: "ch2", title: "Le panier du marché", type: "livraison", description: "Livrer des produits locaux à trois commerçants dans le temps imparti.", reward: 180 },
-  { id: "m04", chapter: "ch2", title: "Coup de main", type: "entraide", description: "Aider un commerçant à retrouver son matériel et remettre son étal en ordre.", reward: 160 },
-  { id: "m05", chapter: "ch3", title: "Conducteur prudent", type: "conduite", description: "Effectuer un trajet en respectant les points de passage et sans collision.", reward: 200 },
-  { id: "m06", chapter: "ch3", title: "La course des collines", type: "course", description: "Participer à une course sportive balisée à pied.", reward: 220 },
-  { id: "m07", chapter: "ch4", title: "La mémoire de Goma", type: "patrimoine", description: "Visiter le parcours historique et écouter les récits vérifiés des habitants.", reward: 250 },
-  { id: "m08", chapter: "ch5", title: "Festival des quartiers", type: "communauté", description: "Rassembler des artistes, préparer la scène et lancer une fête de quartier.", reward: 300 }
+  { id: "m01", chapter: "ch1", title: "Premier tour de Goma", type: "exploration", description: "Rejoindre trois points de repère et apprendre à lire la ville.", reward: 100, target: [-42, 8] },
+  { id: "m02", chapter: "ch1", title: "Rencontre au quartier", type: "rencontre", description: "Parler à Mado, Patrick et Nadine pour découvrir leurs activités.", reward: 150, target: [-10, -12] },
+  { id: "m03", chapter: "ch2", title: "Le panier du marché", type: "livraison", description: "Livrer des produits locaux à trois commerçants dans le temps imparti.", reward: 180, target: [42, 15] },
+  { id: "m04", chapter: "ch2", title: "Coup de main", type: "entraide", description: "Aider un commerçant à retrouver son matériel et remettre son étal en ordre.", reward: 160, target: [12, -18] },
+  { id: "m05", chapter: "ch3", title: "Conducteur prudent", type: "conduite", description: "Effectuer un trajet en respectant les points de passage et sans collision.", reward: 200, target: [78, 40] },
+  { id: "m06", chapter: "ch3", title: "La course des collines", type: "course", description: "Participer à une course sportive balisée à pied.", reward: 220, target: [-75, -35] },
+  { id: "m07", chapter: "ch4", title: "La mémoire de Goma", type: "patrimoine", description: "Visiter le parcours historique et écouter les récits vérifiés des habitants.", reward: 250, target: [-110, 70] },
+  { id: "m08", chapter: "ch5", title: "Festival des quartiers", type: "communauté", description: "Rassembler des artistes, préparer la scène et lancer une fête de quartier.", reward: 300, target: [0, 145] }
 ];
 
 export const historyStops = [
