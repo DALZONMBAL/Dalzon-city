@@ -2,13 +2,13 @@
 export function createAudioEngine() {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let ctx = null, master = null, ambience = null, engineOsc = null, engineGain = null;
-  let enabled = true, started = false, noiseSource = null, musicNodes = [];
+  let enabled = true, started = false, unlocked = false, noiseSource = null, musicNodes = [];
   const now = () => ctx ? ctx.currentTime : 0;
   function ensure() {
-    if (!AudioCtx) return false;
+    if (!AudioCtx || !unlocked) return false;
     if (!ctx) {
-      ctx = new AudioCtx();
-      master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination);
+      try { ctx = new AudioCtx(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination); }
+      catch (error) { ctx = null; master = null; return false; }
     }
     return true;
   }
@@ -46,8 +46,9 @@ export function createAudioEngine() {
     musicNodes=[]; started=false;
   }
   function unlock() {
+    unlocked = true;
     if (!ensure()) return;
-    if (ctx.state==='suspended') ctx.resume();
+    if (ctx.state==='suspended') ctx.resume().catch(()=>{});
     if (enabled) startBed();
     tone(520,.07,'triangle',.035,760);
   }
@@ -61,7 +62,7 @@ export function createAudioEngine() {
   function missionComplete(){ [523,659,784].forEach((n,i)=>setTimeout(()=>tone(n,.24,'sine',.07,n*1.15),i*125)); }
   function dialogue(){ tone(440,.07,'sine',.025,520); }
   function setVehicle(speed=0) {
-    if (!enabled || !ensure()) return;
+    if (!enabled || !ctx || !master) return;
     const level=Math.min(1,Math.abs(speed)/34);
     if (!engineOsc) {
       engineOsc=ctx.createOscillator(); engineGain=ctx.createGain();
@@ -74,7 +75,7 @@ export function createAudioEngine() {
   }
   let stepClock=0;
   function setWalking(active,dt=0) {
-    if (!enabled || !active) { stepClock=0; return; }
+    if (!enabled || !active || !ctx || !master) { stepClock=0; return; }
     stepClock+=dt;
     if (stepClock>.48) { stepClock=0; tone(95,.045,'sine',.018,65); }
   }
