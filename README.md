@@ -33,3 +33,18 @@ Sur ordinateur : touches **W/A/S/D** ou flèches ; **E** pour entrer ou sortir d
 - La vision complète et les étapes de production sont documentées dans `docs/GAME-DESIGN-GOMA-OPEN-WORLD.md` et `docs/PLAN-RECONSTRUCTION-GOMA.md`.
 
 **Important :** la reconstruction géographique fidèle de toute la ville, les modèles détaillés de maisons, les dialogues, l'historique documenté et les missions jouables restent des étapes de développement. Les données de quartiers actuelles sont des repères de planification, pas une carte topographique validée.
+
+
+## Nouvelle interface Goma Open World
+
+La version de développement comprend désormais :
+- un menu principal de jeu avec accès à l'aventure, aux missions, à la carte, à l'histoire et aux paramètres ;
+- une carte géographique OpenStreetMap centrée sur Goma ;
+- des maisons et commerces 3D générés avec des façades, fenêtres, portes, toitures et couleurs variées ;
+- des arbres et un premier ensemble d'habitants 3D avec visages simplifiés, vêtements colorés et animations de marche ;
+- des dialogues sous-titrés avec lecture vocale du navigateur lorsque disponible ;
+- huit missions avec destinations dans le monde du prototype et sauvegarde locale de leur réussite.
+
+### Limites connues à ce stade
+
+La carte OpenStreetMap est un panneau cartographique réel, mais elle n'est pas encore convertie en terrain 3D jouable. Le décor 3D actuel reste une zone urbaine procédurale de démonstration, et non une reproduction géographique de toute la ville. Les habitants sont des personnages 3D simplifiés, pas encore des modèles humains photoréalistes riggés. Les missions et dialogues sont une première base jouable, à enrichir et tester sur appareils Android.
