@@ -73,7 +73,7 @@ export async function loadGomaGeography(scene, THREE, placeholderGroup) {
   const layer = new THREE.Group();
   layer.name = 'GOMA_OSM_PILOT_DISTRICT';
   const roadMaterial = makeMaterial(THREE, 0x454c52);
-  const footMaterial = makeMaterial(THREE, 0xbdb8a9);
+  
   const buildingMaterials = [0xd7b48f,0xe1c6a2,0xc98a68,0xc3c9bb,0xb5c4c0,0xd4c3ad,0xb77d65,0xe0b66f].map(c => makeMaterial(THREE,c));
   try {
     const elements = await fetchOSM();
@@ -90,13 +90,13 @@ export async function loadGomaGeography(scene, THREE, placeholderGroup) {
           kind === 'residential' || kind === 'unclassified' ? 2.7 : 1.5;
         addRoad(layer, THREE, points, width, roadMaterial);
         roadCount++;
-        if (width >= 3.6) addRoad(layer, THREE, points, width + 0.75, footMaterial);
+
       }
     }
     if (!roadCount) throw new Error('Aucune route trouvée dans la zone cartographique');
     scene.add(layer);
     const credit = document.createElement('a'); credit.href = 'https://www.openstreetmap.org/copyright'; credit.target = '_blank'; credit.rel = 'noreferrer'; credit.textContent = '© OpenStreetMap contributors · ODbL'; credit.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:7;padding:5px 8px;border-radius:8px;background:#071827cc;color:#d8efff;font:10px system-ui;text-decoration:none;pointer-events:auto'; document.body.appendChild(credit);
-    if (placeholderGroup) placeholderGroup.visible = false;
+    if (placeholderGroup && buildingCount > 8) placeholderGroup.visible = false;
     return { ok: true, roads: roadCount, buildings: buildingCount, source: 'OpenStreetMap', layer };
   } catch (error) {
     // Keep the existing playable city intact if the map service is offline or blocked.
