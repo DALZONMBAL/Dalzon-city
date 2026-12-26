@@ -72,3 +72,24 @@ Cette base est jouable, mais elle ne représente pas encore la géographie réel
 - Le joueur peut se déplacer à pied et en véhicule sans régression.
 - La ville est chargée progressivement et reste fluide sur Android.
 - Le site web et la PWA continuent de fonctionner pendant les extensions.
+
+
+## Mise à jour de production — étape géographique pilote
+
+### Réalisé dans le dépôt
+- Ajout du module `goma-geography.js`.
+- Chargement des tracés de routes et des empreintes de bâtiments OSM dans Three.js sur un secteur pilote autour du centre de Goma.
+- Projection géographique locale en mètres avec réduction d'échelle pour le monde 3D mobile.
+- Extrusion des empreintes de bâtiments en volumes 3D simplifiés.
+- Masquage des bâtiments procéduraux de secours uniquement lorsque suffisamment d'empreintes réelles sont disponibles.
+- Conservation du décor de secours si le service cartographique est inaccessible.
+- Attribution visible aux contributeurs OpenStreetMap et alignement de la carte 2D du menu sur la zone pilote.
+- Version du cache PWA portée à v7.
+
+### À valider avant extension
+- Vérifier que les requêtes Overpass fonctionnent depuis l'hébergement web et le navigateur Android ciblé.
+- Comparer les routes et empreintes affichées avec la carte 2D.
+- Ajuster les largeurs de route et la projection après test en jeu.
+- Ajouter les relations multipolygones, les bâtiments avec trous, les surfaces d'eau et les espaces verts.
+- Ajouter les textures et détails architecturaux à partir de références locales.
+- Étendre ensuite la couverture aux quartiers voisins, sans prétendre que la zone pilote représente déjà toute Goma.
