@@ -1,12 +1,25 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#08111f"><meta name="description" content="DALZON CITY — jeu 3D monde ouvert">
+<meta name="theme-color" content="#07111f"><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="apple-touch-icon" href="./icon.svg"><meta name="description" content="DALZON CITY — jeu 3D monde ouvert">
 <link rel="manifest" href="./manifest.webmanifest"><title>DALZON CITY</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08111f;color:#fff;font-family:Inter,system-ui,Arial;touch-action:none}#game{position:fixed;inset:0}canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none}.brand,#stats,#mission,#hint{position:absolute;background:#071321c9;border:1px solid #ffffff25;backdrop-filter:blur(12px);border-radius:14px;padding:10px 13px}.brand{top:13px;left:13px}.brand b{letter-spacing:2px;font-size:13px}.brand small{display:block;color:#8fb2c9;font-size:9px;letter-spacing:2px;margin-top:3px}#stats{right:13px;top:13px;text-align:right;font-size:12px}#mission{top:14px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap}#hint{bottom:145px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap}#controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 17px;pointer-events:none}.pad{display:grid;grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px;gap:5px;pointer-events:auto}.ctrl{border:1px solid #ffffff45;background:#071321c9;color:white;border-radius:15px;font-size:21px;touch-action:none;user-select:none}.ctrl:active,.ctrl.active{background:#168f87}#right{display:flex;flex-direction:column;gap:8px;align-items:end;pointer-events:auto}#drive{padding:14px 17px;font-size:11px;font-weight:800;letter-spacing:1px;border-radius:15px;background:#0b9489;border:1px solid #6ce5d7;color:white}#brake{width:65px;height:52px;font-size:10px}#toast{position:absolute;top:65px;left:50%;transform:translateX(-50%);background:#0b9489;padding:9px 14px;border-radius:12px;font-size:12px;opacity:0;transition:opacity .2s}
 #loading{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#17364a,#08111f 65%)}.loadbox{text-align:center}.loadbox strong{font-size:25px;letter-spacing:4px}.loadbox p{color:#9ab5c7;font-size:12px}.bar{width:190px;height:3px;background:#294456;margin:20px auto;overflow:hidden}.bar i{display:block;height:100%;width:35%;background:#4ee0cf;animation:load 1.3s infinite}@keyframes load{to{transform:translateX(550%)}}@media(min-width:800px){.pad{grid-template-columns:64px 64px 64px;grid-template-rows:64px 64px}#controls{padding:0 35px 24px}}
+
+/* DALZON CITY — HUD premium cyan glass */
+.brand,#stats,#mission,#hint{background:rgba(5,18,32,.78)!important;border:1px solid rgba(125,211,252,.25)!important;box-shadow:0 10px 32px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)!important;backdrop-filter:blur(18px) saturate(150%)!important}
+.brand b{color:#f0f9ff;letter-spacing:2.2px}.brand small{color:#7dd3fc!important}
+#mission{color:#dff7ff;border-color:rgba(125,211,252,.22)!important}
+#stats{color:#c7e6f7}#mode{color:#eaf8ff}#stats div[style]{color:#7dd3fc!important}
+#hint{color:#c6eaff}#toast{background:linear-gradient(120deg,#a5f3fc,#38bdf8 58%,#0284c7)!important;color:#052039!important;box-shadow:0 8px 28px rgba(56,189,248,.3)}
+.ctrl{background:rgba(5,18,32,.78)!important;border:1px solid rgba(125,211,252,.35)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important;backdrop-filter:blur(16px)!important}
+.ctrl:active,.ctrl.active{background:#0284c7!important;border-color:#a5f3fc!important}
+#drive{background:linear-gradient(120deg,#a5f3fc,#38bdf8 58%,#0284c7)!important;color:#052039!important;border:1px solid #a5f3fc!important;box-shadow:0 8px 28px rgba(56,189,248,.3)!important}
+#loading{background:radial-gradient(circle at 50% 40%,#123653,#07111f 68%)!important}
+.bar{background:#173a55!important}.bar i{background:linear-gradient(90deg,#a5f3fc,#38bdf8,#0284c7)!important}
+@media(max-width:520px){#mission{top:72px;font-size:9px;max-width:calc(100% - 30px);overflow:hidden;text-overflow:ellipsis}#hint{font-size:10px;max-width:calc(100% - 32px);white-space:normal;text-align:center}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head>
 <body><div id="game"></div><div id="loading"><div class="loadbox"><strong>DALZON CITY</strong><p>CHARGEMENT DE LA VILLE...</p><div class="bar"><i></i></div><small>Prototype 3D • Monde ouvert</small></div></div>
